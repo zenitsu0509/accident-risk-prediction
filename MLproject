@@ -1,0 +1,23 @@
+name: accident_risk_prediction
+
+python_env: python_env.yaml
+
+entry_points:
+  main:
+    parameters:
+      test_size: {type: float, default: 0.2}
+      random_state: {type: int, default: 42}
+      cv_folds: {type: int, default: 5}
+    command: "python src/train.py"
+  
+  train:
+    parameters:
+      test_size: {type: float, default: 0.2}
+      random_state: {type: int, default: 42}
+    command: "python src/train.py"
+  
+  evaluate:
+    command: "python src/evaluate.py"
+  
+  predict:
+    command: "python src/predict.py"
